@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playlist Eryx</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        body{
+            background: linear-gradient(135deg,#121212,#1DB954);
+            min-height:100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar{
+            background:#000 !important;
+        }
+
+        .navbar-brand{
+            color:#1DB954 !important;
+            font-size:32px;
+            font-weight:bold;
+        }
+
+        .card{
+            border:none;
+            border-radius:20px;
+            overflow:hidden;
+        }
+
+        .card-header{
+            font-weight:bold;
+        }
+
+        .table th{
+            text-align:center;
+            vertical-align:middle;
+        }
+
+        .table td{
+            vertical-align:middle;
+        }
+
+        tbody tr:hover{
+            background:#eefcf2;
+            transition:.3s;
+        }
+
+        .btn{
+            border-radius:30px;
+        }
+
+        h1{
+            color:white;
+            font-weight:bold;
+        }
+
+        p{
+            color:white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg shadow-lg">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="/">
+            🎧 Playlist Eryx
+        </a>
+
+        <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="menu">
+
+            <a href="/" class="btn btn-success me-2">
+                🎵 Canciones
+            </a>
+
+            <a href="/artistas" class="btn btn-outline-light">
+                🎤 Artistas
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<div class="container mt-5">
+
+    <div class="text-center mb-4">
+
+        <h1>Mi Playlist</h1>
+
+        <p>Administra tus canciones favoritas.</p>
+
+    </div>
+
+    <!-- FORMULARIO -->
+
+    <div class="card shadow-lg mb-4">
+
+        <div class="card-header bg-success text-white">
+
+            <h3 class="mb-0">Agregar Nueva Canción</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <form action="/guardar" method="POST">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Título</label>
+
+                        <input
+                            type="text"
+                            name="titulo"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Álbum</label>
+
+                        <input
+                            type="text"
+                            name="album"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Género</label>
+
+                        <input
+                            type="text"
+                            name="genero"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">Artista</label>
+
+                        <select
+                            name="artista_id"
+                            class="form-select"
+                            required>
+
+                            <option value="">Seleccione un artista</option>
+
+                            {% for artista in artistas %}
+
+                            <option value="{{ artista[0] }}">
+                                {{ artista[1] }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="d-grid">
+
+                    <button
+                        type="submit"
+                        class="btn btn-success btn-lg">
+
+                        💾 Guardar Canción
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- TABLA -->
+
+    <div class="card shadow-lg">
+
+        <div class="card-header bg-dark text-white">
+
+            <h3 class="mb-0">Lista de Canciones</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover table-striped">
+
+                    <thead class="table-success">
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>🎵 Título</th>
+                            <th>🎤 Artista</th>
+                            <th>💿 Álbum</th>
+                            <th>🎼 Género</th>
+                            <th>Acciones</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for cancion in canciones %}
+
+                        <tr>
+
+                            <td>{{ cancion[0] }}</td>
+                            <td>{{ cancion[1] }}</td>
+                            <td>{{ cancion[2] }}</td>
+                            <td>{{ cancion[3] }}</td>
+                            <td>{{ cancion[4] }}</td>
+
+                            <td class="text-center">
+
+                                <a
+                                    href="/editar/{{ cancion[0] }}"
+                                    class="btn btn-warning btn-sm">
+
+                                    ✏️ Editar
+
+                                </a>
+
+                                <a
+                                    href="/eliminar/{{ cancion[0] }}"
+                                    class="btn btn-danger btn-sm"
+                                    onclick="return confirm('¿Deseas eliminar esta canción?')">
+
+                                    🗑️ Eliminar
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
